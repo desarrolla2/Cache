@@ -2,6 +2,8 @@
 
 A **simple cache** library, implementing the [PSR-16](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-16-simple-cache.md) standard using **immutable** objects.
 
+It has been downloaded over **2 million times** from [Packagist](https://packagist.org/packages/desarrolla2/cache).
+
 ![life-is-hard-cache-is](https://user-images.githubusercontent.com/100821/41566888-ecd60cde-735d-11e8-893f-da42b2cd65e7.jpg)
 
 Caching is typically used throughout an application. Immutability ensures that modifying the cache behaviour in one
