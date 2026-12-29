@@ -5,6 +5,11 @@ on:
     branches: [ master ]
   pull_request:
     branches: [ master ]
+  schedule:
+    - cron: '0 6 1 * *'
+
+permissions:
+  contents: read
 
 jobs:
   run:
@@ -42,19 +47,22 @@ jobs:
           - php: 7.2
           - php: 7.3
           - php: 7.4
-            coverage: '--coverage-clover /tmp/clover.xml'
-          - php: 8.0
+          - php: '8.0'
           - php: 8.1
+          - php: 8.2
+          - php: 8.3
+          - php: 8.4
+          - php: 8.5
     name: PHP ${{ matrix.php }} ${{ matrix.desc }}
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v6
 
     - name: Setup PHP
       uses: shivammathur/setup-php@v2
       with:
         php-version: ${{ matrix.php }}
-        coverage: xdebug
+        coverage: none
         extensions: apcu, mongodb, memcached
         ini-values: apc.enable_cli=1,mysqli.default_host=127.0.0.1,mysqli.default_port=3306,mysqli.default_user=root
 
@@ -62,13 +70,13 @@ jobs:
       run: composer validate
 
     - name: Install dependencies
+      # Old PHP versions only get old development dependencies, some with advisories.
+      env:
+        COMPOSER_NO_SECURITY_BLOCKING: 1
       run: composer update --prefer-dist --no-progress ${{ matrix.composer }}
 
     - name: Run PHPUnit
-      run: vendor/bin/phpunit ${{ matrix.coverage }}
-
-    - name: Upload coverage to Scrutinizer
-      if: ${{ matrix.coverage }}
-      run: >
-        wget https://scrutinizer-ci.com/ocular.phar -O "/tmp/ocular.phar" &&
-        php "/tmp/ocular.phar" code-coverage:upload --format=php-clover /tmp/clover.xml
+      # Fail on our own deprecations, not on those of the test libraries.
+      env:
+        SYMFONY_DEPRECATIONS_HELPER: 'max[self]=0&max[direct]=999&max[indirect]=999'
+      run: vendor/bin/phpunit

@@ -160,7 +160,7 @@ class Predis extends AbstractCache
      */
     public function has($key)
     {
-        return $this->execCommand('EXISTS', $this->keyToId($key));
+        return (bool)$this->execCommand('EXISTS', $this->keyToId($key));
     }
 
     /**
