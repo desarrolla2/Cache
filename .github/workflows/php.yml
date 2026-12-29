@@ -76,4 +76,7 @@ jobs:
       run: composer update --prefer-dist --no-progress ${{ matrix.composer }}
 
     - name: Run PHPUnit
+      # Fail on our own deprecations, not on those of the test libraries.
+      env:
+        SYMFONY_DEPRECATIONS_HELPER: 'max[self]=0&max[direct]=999&max[indirect]=999'
       run: vendor/bin/phpunit

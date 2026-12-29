@@ -46,7 +46,7 @@
         "phpunit/phpunit": "^8.3 || ^9.0",
         "phpstan/phpstan": "^1.12 || ^2.0",
         "symfony/phpunit-bridge": "^5.2",
-        "mikey179/vfsstream": "v1.6.10"
+        "mikey179/vfsstream": "^1.6.12"
     },
     "autoload": {
         "psr-4": {
