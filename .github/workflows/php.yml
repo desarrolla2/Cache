@@ -70,6 +70,9 @@ jobs:
       run: composer validate
 
     - name: Install dependencies
+      # Old PHP versions only get old development dependencies, some with advisories.
+      env:
+        COMPOSER_NO_SECURITY_BLOCKING: 1
       run: composer update --prefer-dist --no-progress ${{ matrix.composer }}
 
     - name: Run PHPUnit

@@ -41,7 +41,7 @@
         "ext-memcached": "*",
         "ext-redis": "*",
         "predis/predis": "^3.9",
-        "mongodb/mongodb": "^1.3",
+        "mongodb/mongodb": "^1.3 || ^2.0",
         "cache/integration-tests": "^0.17",
         "phpunit/phpunit": "^8.3 || ^9.0",
         "phpstan/phpstan": "^1.12 || ^2.0",
